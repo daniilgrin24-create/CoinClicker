@@ -10,17 +10,18 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout
+      - name: Download project
         uses: actions/checkout@v4
 
-      - name: Set up Java
+      - name: Install Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Gradle
+      - name: Install Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
@@ -28,13 +29,11 @@ jobs:
       - name: Extract updated game
         run: unzip -o CoinClicker_CloudBuild.zip -d source
 
-      - name: Build APK
+      - name: Build new APK
         run: cd source && gradle assembleDebug
 
-      - name: Upload APK
+      - name: Save APK
         uses: actions/upload-artifact@v4
         with:
-          name: CoinClicker-iOS26-APK
+          name: CoinClicker-iOS26
           path: source/app/build/outputs/apk/debug/app-debug.apk
-
-
